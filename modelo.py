@@ -159,15 +159,16 @@ def processar_exames(
 
     if os.path.exists(tempos_path):
         with open(tempos_path, "r", encoding="utf-8") as f:
-            tempos_path = json.load(f)
+            tempos = json.load(f)
 
     else:
         tempos = {}
 
 
-    for i, file in enumerate(
-        arquivos_json
-    ):
+    for file in enumerate(arquivos_json):
+
+        if isinstance(file, tuple):
+            file = file[1]
 
         #if i >= 25:
         #   break
